@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>외부 자바스크립트 연동3</title>
+    <style>
+        body {
+            text-align: center;
+        }
+        .result { 
+            font-weight: bold; color: blue; font-size: 1.2em; 
+        }
+    </style>
+</head>
+<body>
+    <script>
+        var userName = prompt("당신의 이름을 입력하세요.");
+        if (userName == "" || userName == null) {
+            userName = "방문자";
+        }
+
+        document.write("<h1>행운의 경품 추첨</h1>");
+        document.write("<h2>안녕하세요, " + userName + "님!</h2>");
+
+        var today = new Date();
+        var year = today.getFullYear();
+        var month = today.getMonth()+1;
+        var date = today.getDate();
+
+        document.write("오늘은 " + year + "년 " + month + "월 " + date + "일입니다. <br>");
+        document.write("<hr>");
+        
+        document.write("<strong>추첨 시스템 가동 : </strong>")
+        for(var i = 1; i <= 3; i++) {
+            document.write(" " + i + "...")
+        }
+        document.write(" " + "완료! <br>")
+
+        var gifts = ["TV", "노트북", "스마트폰", "다음 기회에...", "문화상품권"];
+        var randoms = Math.floor(Math.random() * gifts.length);
+        var randomgift = gifts[randoms];
+
+        if (randomgift == "다음 기회에...") {
+            document.write("<p class='result'>아쉽네요! 결과는 [" + randomgift + "] 입니다. 😥</p>");
+        } else {
+            document.write("<p class='result'>축하합니다! 결과는 [" + randomgift + "] 입니다!! 😆</p>");
+        }
+
+        document.write("<hr>");
+        document.write("<p style='color:gray; font-size:12px;'>현재 접속 주소: " + location.href + "</p>");
+    </script>
+</body>
+</html>
